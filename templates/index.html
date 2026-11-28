@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#171329">
+  <meta name="description" content="Princesinha Raila: A Grande Jornada. Quatro mundos, uma espada e muita coragem. Feito por Dri.">
+  <title>Princesinha Raila: A Grande Jornada</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='assets/personagens/raila-icone.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">♛</div>
+      <div class="brand-copy"><span>A GRANDE JORNADA</span><strong>PRINCESINHA RAILA</strong></div>
+      <div class="made-by">feito com ♥ por <b>Dri</b></div>
+    </header>
+
+    <section id="gameBox" class="game-box" aria-label="Jogo Princesinha Raila">
+      <div class="quest-strip">
+        <div class="quest-icon" id="questIcon">🏛️</div>
+        <div class="quest-copy"><small id="questSub">FASE 1 DE 4</small><strong id="questTitle">Grécia Antiga</strong></div>
+        <div class="progress-wrap"><span id="progressText">0%</span><div class="progress-track"><i id="progressBar"></i></div></div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="game" width="960" height="540" aria-label="Princesinha Raila em sua grande jornada"></canvas>
+        <div class="hud">
+          <div class="hud-pill"><span>❤️</span><b id="lives">5</b></div>
+          <div class="hud-pill"><span>🪙</span><b id="coins">0</b></div>
+          <div class="hud-pill score-pill"><span>⭐</span><b id="score">0</b></div>
+        </div>
+        <button id="fsBtn" class="fs-btn" type="button" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
+        <div id="overlay" class="overlay">
+          <div class="story-card">
+            <div class="story-emblem" id="cEmb">👑</div>
+            <p class="eyebrow" id="cEye">UMA GRANDE AVENTURA EM QUATRO MUNDOS</p>
+            <h1 id="cTit">A Grande Jornada<br><em>da Raila</em></h1>
+            <p class="story-text" id="cTxt">Grécia, Roma, Olimpo e a colina do Ipiranga: ajude a Princesinha Raila a atravessar quatro mundos com sua espada e recuperar o segredo da coroa.</p>
+            <div class="dedication" id="cDed">Um jogo especial, feito com carinho por <b>Dri</b>, só para você. ♥</div>
+            <button id="startBtn" class="main-btn" type="button">COMEÇAR A JORNADA <span>➜</span></button>
+            <p class="instructions" id="cIns"><b>Como jogar:</b> ← → ou A/D andam · Espaço ou ↑ pula · X ataca · F tela cheia</p>
+          </div>
+        </div>
+        <div id="message" class="toast hidden" role="status"></div>
+      </div>
+      <div class="controls" aria-label="Controles do jogo">
+        <div class="move-controls">
+          <button id="leftBtn" class="control-btn" type="button" aria-label="Andar para esquerda">◀</button>
+          <button id="rightBtn" class="control-btn" type="button" aria-label="Andar para direita">▶</button>
+        </div>
+        <div class="act-controls">
+          <button id="atkBtn" class="control-btn atk-btn" type="button" aria-label="Atacar com a espada">⚔</button>
+          <button id="jumpBtn" class="control-btn jump-btn" type="button" aria-label="Pular">⤴</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>🏛️ GRÉCIA → 🦅 ROMA → ⚡ OLIMPO → 🐎 IPIRANGA</span><span>Colete moedas, derrote guardiões e conclua a jornada!</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='game.js') }}?v=2" defer></script>
+</body>
+</html>
